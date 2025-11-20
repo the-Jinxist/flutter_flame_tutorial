@@ -1,0 +1,31 @@
+import 'package:flame/components.dart';
+
+class JoystickPlayer extends SpriteComponent with HasGameReference {
+  double maxSpeed = 300.0;
+  final JoystickComponent joystick;
+
+  JoystickPlayer(this.joystick) : super(size: Vector2.all(50.0)) {
+    anchor = Anchor.center;
+  }
+
+  @override
+  Future<void> onLoad() async {
+    super.onLoad();
+    //
+    // ship png comes from Kenny
+    // https://www.kenney.nl/assets
+    //
+    sprite = await game.loadSprite('asteroids_ship.png');
+    position = game.size / 2;
+  }
+
+  @override
+  void update(double dt) {
+    //
+    // if the joystick has moved
+    if (!joystick.delta.isZero()) {
+      position.add(joystick.relativeDelta * maxSpeed * dt);
+      angle = joystick.delta.screenAngle();
+    }
+  }
+}
